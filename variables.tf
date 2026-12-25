@@ -19,15 +19,15 @@ variable "cluster_metadata" {
     Structured cluster metadata. All fields are required unless noted:
       - calico_network_calico_cidr: CIDR block for the Calico pod network (e.g. "10.244.0.0/16").
       - network_service_cidr:       CIDR block for Kubernetes services (e.g. "10.96.0.0/12").
-      - cloud:                      Target cloud provider. One of: "aws", "proxmox", "hetzner".
+      - cloud:                      Target cloud provider. One of: "aws", "proxmox", "hetzner", "incus".
       - cloud_vars:                 Optional map of cloud-specific overrides. When cloud is "proxmox",
                                     "calico_node_address_autodetection_v4" is required.
   EOT
 
   validation {
     # Ensure the cloud is an allowed provider.
-    condition     = contains(["aws", "proxmox", "hetzner"], var.cluster_metadata.cloud)
-    error_message = "The 'cloud' field must be one of: 'aws', 'proxmox', or 'hetzner'."
+    condition     = contains(["aws", "proxmox", "hetzner", "incus"], var.cluster_metadata.cloud)
+    error_message = "The 'cloud' field must be one of: 'aws', 'proxmox', 'hetzner', or 'incus'."
   }
 
   validation {
